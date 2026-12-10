@@ -17,15 +17,15 @@ These mods add company perks, GPU procurement, future-generation racks, and desk
 The documented build is the Windows x64 Steam edition of **AI Mogul 1.0.11, build 27220342**. The native mods check the game files at startup. A Steam update can require a matching mod update.
 
 1. Close the game and back up the saves you want to keep. Steam’s **Manage → Browse local files** opens the folder containing `AIMogul.exe`.
-2. Extract [Dykke’s AIMogulMods v0.1.0](https://github.com/Dykke/AIMogulMods/releases/tag/v0.1.0) into that folder. It supplies the game-specific BepInEx loader, bundled runtime, Mod Manager, and GPU Fab. Its first launch needs internet access to prepare Unity reference files.
+2. Extract [Dykke’s AIMogulMods v0.1.0](https://github.com/Dykke/AIMogulMods/releases/tag/v0.1.0) into that folder. Our in-game plugin requires the game-specific BepInEx loader and its bundled runtime. Mod Manager and GPU Fab are optional. For a loader-only setup, keep the loader files and omit the third-party plugin folder `BepInEx/plugins/AIMogulMods`. Keep that folder installed when loading saves that rely on GPU Fab. Its first launch needs internet access to prepare Unity reference files.
 3. Install the matching collection ZIP by extracting it beside `AIMogul.exe`. The expected plugin file is `BepInEx/plugins/OurMods/OurMods.BepInEx.dll`. This repository currently provides the guides. Installing the playable collection requires the separate mod ZIP.
 4. For MarketAdvisor and the F8 procurement window, install the **Windows x64 .NET 8 Desktop Runtime** from [Microsoft](https://dotnet.microsoft.com/en-us/download/dotnet/8.0). For Challenge Ability Search, use [Python 3 for Windows](https://www.python.org/downloads/windows/) with Tkinter.
 5. Launch through Steam. Look for the combined F-Series Racks, MarketAdvisor and MCStartMod entry in `BepInEx/LogOutput.log`. The `FSeriesRacks/runtime.log` and `MCStartMod/runtime.log` files inside the plugin folder show which features activated.
 
-## The two prerequisite mods
+## Optional mods included with the loader pack
 
 **Mod Manager** adds the **Mods** menu and manages settings and hotkeys for supported mods. Its default shortcut is **Numpad /**. The collection uses one combined plugin and exposes MC Start settings through its own JSON file.
 
-**GPU Fab** lets you build a fab in a city, research Silicon technology, design chips, and earn quarterly payouts. Open its window with **Numpad 7** during a game. Saves that have researched its Silicon technology require the pack to load. Both prerequisite mods are distributed by their author through the [official download](https://github.com/Dykke/AIMogulMods/releases/tag/v0.1.0).
+**GPU Fab** lets you build a fab in a city, research Silicon technology, design chips, and earn quarterly payouts. Open its window with **Numpad 7** during a game. Saves that have researched its Silicon technology require the pack to load. Both optional mods are distributed by their author through the [official download](https://github.com/Dykke/AIMogulMods/releases/tag/v0.1.0).
 
 To remove this collection, close the game and companions and remove `BepInEx/plugins/OurMods`. Keep a copy of your custom configuration if you plan to reinstall.
