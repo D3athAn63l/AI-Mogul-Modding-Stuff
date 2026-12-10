@@ -1,4 +1,4 @@
-# AI-Mogul-Modding-Stuff
+# Mogul Toolkit
 
 (Personal) mods for the free game, AI Mogul.
 
@@ -18,9 +18,9 @@ The documented build is the Windows x64 Steam edition of **AI Mogul 1.0.11, buil
 
 1. Close the game and back up the saves you want to keep. Steam’s **Manage → Browse local files** opens the folder containing `AIMogul.exe`.
 2. Extract [Dykke’s AIMogulMods v0.1.0](https://github.com/Dykke/AIMogulMods/releases/tag/v0.1.0) into that folder. Our in-game plugin requires the game-specific BepInEx loader and its bundled runtime. Mod Manager and GPU Fab are optional. For a loader-only setup, keep the loader files and omit the third-party plugin folder `BepInEx/plugins/AIMogulMods`. Keep that folder installed when loading saves that rely on GPU Fab. Its first launch needs internet access to prepare Unity reference files.
-3. Install the matching collection ZIP by extracting it beside `AIMogul.exe`. The expected plugin file is `BepInEx/plugins/OurMods/OurMods.BepInEx.dll`. This repository currently provides the guides. Installing the playable collection requires the separate mod ZIP.
+3. If upgrading from the old installation, move the previous OurMods folder outside BepInEx/plugins first and keep a copy of your customized configuration. Install the matching Mogul Toolkit ZIP by extracting it beside `AIMogul.exe`. The expected plugin file is `BepInEx/plugins/MogulToolkit/MogulToolkit.BepInEx.dll`. This repository currently provides the guides. Installing the playable collection requires the separate mod ZIP.
 4. For MarketAdvisor and the F8 procurement window, install the **Windows x64 .NET 8 Desktop Runtime** from [Microsoft](https://dotnet.microsoft.com/en-us/download/dotnet/8.0). For Challenge Ability Search, use [Python 3 for Windows](https://www.python.org/downloads/windows/) with Tkinter.
-5. Launch through Steam. Look for the combined F-Series Racks, MarketAdvisor and MCStartMod entry in `BepInEx/LogOutput.log`. The `FSeriesRacks/runtime.log` and `MCStartMod/runtime.log` files inside the plugin folder show which features activated.
+5. Launch through Steam. Look for the Mogul Toolkit entry in `BepInEx/LogOutput.log`. The `FSeriesRacks/runtime.log` and `MCStartMod/runtime.log` files inside the plugin folder show which features activated.
 
 ## Optional mods included with the loader pack
 
@@ -28,4 +28,4 @@ The documented build is the Windows x64 Steam edition of **AI Mogul 1.0.11, buil
 
 **GPU Fab** lets you build a fab in a city, research Silicon technology, design chips, and earn quarterly payouts. Open its window with **Numpad 7** during a game. Saves that have researched its Silicon technology require the pack to load. Both optional mods are distributed by their author through the [official download](https://github.com/Dykke/AIMogulMods/releases/tag/v0.1.0).
 
-To remove this collection, close the game and companions and remove `BepInEx/plugins/OurMods`. Keep a copy of your custom configuration if you plan to reinstall.
+To remove this collection, close the game and companions and remove `BepInEx/plugins/MogulToolkit`. Keep a copy of your custom configuration if you plan to reinstall.

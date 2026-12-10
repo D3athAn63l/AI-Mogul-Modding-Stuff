@@ -6,4 +6,4 @@ Construction settings scale supported project durations to 10% and rush costs to
 
 **Requirements** — Install the [shared Windows game and loader setup](../../README.md#requirements-and-installation). MC Start runs inside the game.
 
-**Configure it** — With the game closed, edit `BepInEx/plugins/OurMods/MCStartMod/config/inheritance-of-tomorrow.json`. Restart and check `MCStartMod/runtime.log` inside the plugin folder for the enabled hooks. The supplementary employee development, recruitment attractiveness, retention, and poaching settings are inactive in this build.
+**Configure it** — With the game closed, edit `BepInEx/plugins/MogulToolkit/MCStartMod/config/inheritance-of-tomorrow.json`. Restart and check `MCStartMod/runtime.log` inside the plugin folder for the enabled hooks. The supplementary employee development, recruitment attractiveness, retention, and poaching settings are inactive in this build.
