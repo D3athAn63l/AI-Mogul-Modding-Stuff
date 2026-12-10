@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework Condition="'$(InGameTargetFramework)' == ''">net8.0</TargetFramework>
+    <TargetFramework Condition="'$(InGameTargetFramework)' != ''">$(InGameTargetFramework)</TargetFramework>
+    <LangVersion>12.0</LangVersion>
+    <AssemblyName>MogulToolkit.SharedRuntime</AssemblyName>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <DefineConstants>$(DefineConstants);MARKET_ADVISOR</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../../MCStartMod/src/MCStartMod.Runtime/*.cs" Link="Host/%(Filename)%(Extension)" />
+    <Compile Include="../../../MCStartMod/src/MCStartMod.Policy/InheritanceOfTomorrow.cs" Link="Host/InheritanceOfTomorrow.cs" />
+    <Compile Include="../../../MCStartMod/src/ProcurementProtocol.cs" Link="Host/ProcurementProtocol.cs" />
+    <Compile Include="../Shared/Snapshot.cs" Link="Snapshot.cs" />
+    <EmbeddedResource Include="../../../MCStartMod/evidence/build-27220342.json" LogicalName="SupportedBuild" />
+    <EmbeddedResource Include="../../config/supported-build.json" LogicalName="AdvisorBuild" />
+  </ItemGroup>
+</Project>

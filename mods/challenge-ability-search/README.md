@@ -7,7 +7,7 @@ Search a challenge by name to see each stage’s ability threshold and the abili
 **Open it** — From the folder containing `AIMogul.exe`, run:
 
 ```powershell
-py -3 ".\BepInEx\plugins\MogulToolkit\ChallengeAbilitySearch\challenge-ability-search.py"
+py -3 ".\BepInEx\plugins\ChallengeAbilitySearch\challenge-ability-search.py"
 ```
 
 Type part of a challenge name and select a result. For a model comparison, load your company in the modded game, click **Refresh models**, then select the model under **Compare model**.

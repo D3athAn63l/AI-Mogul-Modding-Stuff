@@ -1,0 +1,6 @@
+{
+  "RefreshSeconds": 5,
+  "AutoRefresh": true,
+  "Strategy": 2,
+  "Custom": {}
+}

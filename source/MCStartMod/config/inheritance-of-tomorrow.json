@@ -1,0 +1,42 @@
+{
+  "AbilityId": "mc_inheritance_of_tomorrow",
+  "Enabled": true,
+  "PlayerOnly": true,
+  "EmployeeSkillEnabled": true,
+  "EmployeeSkillMultiplier": 5.0,
+  "SalaryCostEnabled": true,
+  "SalaryCostMultiplier": 0.0,
+  "HiringCostEnabled": true,
+  "HiringCostMultiplier": 0.0,
+  "PersonalInvestmentEnabled": true,
+  "PersonalInvestmentMonthlyIncome": 250000,
+  "GuidingHandsEnabled": true,
+  "GuidingHandsResearchMultiplier": 2.5,
+  "DataTrainingSpeedEnabled": true,
+  "DataTrainingSpeedMultiplier": 5.0,
+  "ConstructionSpeedEnabled": true,
+  "ConstructionDurationMultiplier": 0.1,
+  "ConstructionRushDiscountEnabled": true,
+  "ConstructionRushCostMultiplier": 0.5,
+  "GreenPowerEnabled": true,
+  "SolarFirmMultiplierAt10": 1.10,
+  "SolarFirmMultiplierAt100": 1.25,
+  "SolarFirmMultiplierAt1000": 1.50,
+  "AutoProcurementEnabled": true,
+  "EmployeeDevelopment": {
+    "ExperienceGainEnabled": true,
+    "ExperienceGainMultiplier": 5.0,
+    "SkillDevelopmentEnabled": true,
+    "SkillDevelopmentSpeedMultiplier": 5.0,
+    "TrainingDurationEnabled": true,
+    "TrainingDurationMultiplier": 0.2
+  },
+  "ExceptionalEmployer": {
+    "RecruitmentAttractivenessEnabled": true,
+    "RecruitmentAttractivenessMultiplier": 5.0,
+    "VoluntaryResignationEnabled": true,
+    "VoluntaryResignationProbabilityMultiplier": 0,
+    "PoachingResistanceEnabled": true,
+    "CompetitorPoachingProbabilityMultiplier": 0
+  }
+}

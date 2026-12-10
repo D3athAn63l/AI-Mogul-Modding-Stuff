@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <AssemblyName>$(ModFeature).BepInEx</AssemblyName>
+    <DefineConstants>$(DefineConstants);$(ModFeature)</DefineConstants>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="BepInEx.Core" HintPath="$(BepInExCoreDir)/BepInEx.Core.dll" Private="false" />
+    <Reference Include="BepInEx.Unity.IL2CPP" HintPath="$(BepInExCoreDir)/BepInEx.Unity.IL2CPP.dll" Private="false" />
+  </ItemGroup>
+  <Target Name="ValidateFeature" BeforeTargets="PrepareForBuild"
+          Condition="'$(ModFeature)' != 'MCStart' and '$(ModFeature)' != 'AutoProcurement' and '$(ModFeature)' != 'FSeriesRacks' and '$(ModFeature)' != 'MarketAdvisor'">
+    <Error Text="Set ModFeature to MCStart, AutoProcurement, FSeriesRacks or MarketAdvisor." />
+  </Target>
+</Project>

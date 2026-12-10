@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework Condition="'$(InGameTargetFramework)' == ''">net8.0</TargetFramework>
+    <TargetFramework Condition="'$(InGameTargetFramework)' != ''">$(InGameTargetFramework)</TargetFramework>
+    <LangVersion>12.0</LangVersion>
+    <Version>1.2.1</Version>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="SupportedBuild.json" />
+  </ItemGroup>
+</Project>
