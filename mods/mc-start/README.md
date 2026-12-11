@@ -6,4 +6,10 @@ Construction settings scale supported project durations to 10% and rush costs to
 
 **Requirements** — Install the [shared Windows game and loader setup](../../README.md#requirements-and-installation). MC Start runs inside the game.
 
-**Configure it** — With the game closed, edit `BepInEx/plugins/MCStart/config/inheritance-of-tomorrow.json`. Restart and check `BepInEx/plugins/MCStart/runtime.log` for the enabled hooks. The supplementary employee development, recruitment attractiveness, retention, and poaching settings are inactive in this build.
+## Configure Inheritance of Tomorrow
+
+With optional Mod Manager 0.2.0 installed, open **Mods → Mod configs → MC Start**. Adjust the active perks, their multipliers, and the monthly investment amount, then restart AI Mogul to apply the changes.
+
+The menu uses `BepInEx/plugins/MCStart/config/inheritance-of-tomorrow.json` for its defaults. Mod Manager saves edits as overrides. **Reset to defaults** clears the overrides, and restarting restores the JSON values. With BepInEx alone, edit the JSON while the game is closed.
+
+Check `BepInEx/plugins/MCStart/runtime.log` for the enabled hooks. Employee development, recruitment attractiveness, retention, and poaching settings are inactive in this build.

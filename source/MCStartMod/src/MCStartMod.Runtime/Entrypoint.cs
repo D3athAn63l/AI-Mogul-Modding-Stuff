@@ -2,7 +2,6 @@ using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using System.Text.Json;
 using MarketAdvisor.Runtime;
-using MCStartMod.Policy;
 using MCStartMod.Runtime;
 
 namespace Doorstop;
@@ -20,13 +19,16 @@ public static class Entrypoint
 
     // BepInEx gives all copies of this assembly the same load context. A single
     // instance owns the shared Unity update hook and the optional calendar link.
-    public static void StartFeature(string feature, string folder)
+    public static (string Key, string Label, object Default, double Min, double Max, string Hint)[] DescribeMCStart(string folder)
+        => MCStartSettings.Describe(folder);
+
+    public static void StartFeature(string feature, string folder, IReadOnlyDictionary<string, object>? overrides)
     {
         switch (feature)
         {
             case "MCStart":
-                var options = AbilityOptions.Load(Path.Combine(folder, "config/inheritance-of-tomorrow.json"));
                 mcStartFolder = folder;
+                var options = MCStartSettings.Load(folder, overrides);
                 Initialize(folder);
                 RuntimeAdapter.Start(options);
                 break;

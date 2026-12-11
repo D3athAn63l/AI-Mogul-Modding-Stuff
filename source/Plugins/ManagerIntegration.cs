@@ -11,7 +11,9 @@ internal static class ManagerIntegration
     internal const string Guid = "zicarius.aimogulmods.modmanager";
     private static string? registeredPlugin;
 
-    internal static bool TryRegister(BepInPlugin metadata, Action<bool> setEnabled, ManualLogSource log)
+    internal static bool TryRegister(BepInPlugin metadata, Action<bool> setEnabled, ManualLogSource log,
+        Func<(string Key, string Label, object Default, double Min, double Max, string Hint)[]>? describe,
+        Action<IReadOnlyDictionary<string, object>> loadSettings)
     {
         if (!IL2CPPChainloader.Instance.Plugins.TryGetValue(Guid, out var plugin) || plugin.Instance == null)
             return false;
@@ -33,9 +35,12 @@ internal static class ManagerIntegration
             proxy = create.MakeGenericMethod(contract, typeof(ToggleProxy)).Invoke(null, null)!;
             var toggle = (ToggleProxy)proxy;
             toggle.SetEnabled = setEnabled;
+            var specType = parameters[4].ParameterType.GetGenericArguments().Single();
+            var rows = describe == null ? Array.CreateInstance(specType, 0) : CreateSettings(specType, describe());
+            if (rows.Length > 0) loadSettings(ReadSavedSettings(instance, metadata.GUID, specType, rows));
             toggle.Info = constructor.Invoke(new object[] {
                 metadata.GUID, metadata.Name, metadata.Version.ToString(), "Mogul Toolkit",
-                Array.CreateInstance(parameters[4].ParameterType.GetGenericArguments().Single(), 0),
+                rows,
                 Array.CreateInstance(parameters[5].ParameterType.GetGenericArguments().Single(), 0),
             });
         }
@@ -52,6 +57,44 @@ internal static class ManagerIntegration
         HideDuplicateRow(plugin.Instance.GetType().Assembly, metadata.GUID, log);
         log.LogInfo("Registered its toggle with Mod Manager.");
         return true;
+    }
+
+    private static Array CreateSettings(Type specType,
+        (string Key, string Label, object Default, double Min, double Max, string Hint)[] fields)
+    {
+        var toggle = specType.GetMethod("Toggle")!;
+        var number = specType.GetMethod("Number")!;
+        var rows = Array.CreateInstance(specType, fields.Length);
+        for (var i = 0; i < fields.Length; i++)
+        {
+            var field = fields[i];
+            var row = field.Default is bool value
+                ? toggle.Invoke(null, new object[] { field.Key, field.Label, value, true, field.Hint })
+                : number.Invoke(null, new object[] { field.Key, field.Label, field.Min, field.Max,
+                    0.00000001d, field.Default, true, field.Hint });
+            rows.SetValue(row, i);
+        }
+        return rows;
+    }
+
+    private static IReadOnlyDictionary<string, object> ReadSavedSettings(object manager, string id, Type specType, Array specs)
+    {
+        var settings = manager.GetType().GetProperty("Settings")!.GetValue(manager)!;
+        var store = settings.GetType();
+        var snapshot = (IReadOnlyDictionary<string, IReadOnlyDictionary<string, object>>)
+            store.GetMethod("Snapshot")!.Invoke(settings, null)!;
+        var overrides = new Dictionary<string, object>(StringComparer.Ordinal);
+        if (!snapshot.TryGetValue(id, out var saved)) return overrides;
+
+        var get = store.GetMethod("Get", new[] { typeof(string), specType })!;
+        var keyProperty = specType.GetProperty("Key")!;
+        foreach (var spec in specs)
+        {
+            var key = (string)keyProperty.GetValue(spec)!;
+            if (saved.ContainsKey(key))
+                overrides[key] = get.Invoke(settings, new[] { id, spec })!;
+        }
+        return overrides;
     }
 
     private static void HideDuplicateRow(Assembly manager, string id, ManualLogSource log)

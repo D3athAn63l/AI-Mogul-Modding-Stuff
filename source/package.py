@@ -8,7 +8,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 
 SOURCE = Path(__file__).resolve().parent
-VERSION = "1.0.1"
+VERSION = "1.0.2"
 GAME = "1.0.11"
 LOADER = "https://github.com/Dykke/AIMogulMods/releases/tag/v0.1.0"
 DOCS = "https://github.com/D3athAn63l/AI-Mogul-Modding-Stuff"
@@ -84,7 +84,11 @@ def guide(mod):
             lines.extend(["Keep MC Start, Auto-Procurement, and MarketAdvisor on matching",
                           "versions when using them together."])
     if mod == "MCStart":
-        lines.extend(["", "With AI Mogul closed, customize config/inheritance-of-tomorrow.json.",
+        lines.extend(["", "With Mod Manager installed, open Mods > Mod configs > MC Start to edit",
+                      "Inheritance of Tomorrow. Restart after changing a setting.",
+                      "The manager saves its edits as overrides of config/inheritance-of-tomorrow.json.",
+                      "Reset to defaults returns to the JSON values. With BepInEx alone, edit the JSON",
+                      "while the game is closed.",
                       "Use the separate Auto-Procurement ZIP if you want buying targets too."])
     if mod == "AutoProcurement":
         lines.extend(["", "The panel uses the Windows x64 .NET 8 Desktop Runtime. Activate it with F8.",

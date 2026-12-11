@@ -2,15 +2,15 @@
 
 (Personal) mods for the free game, AI Mogul.
 
-Mogul Toolkit v1.0.1 adds company perks, GPU procurement, future-generation racks, and desktop tools for planning a run. Each download installs into its own folder under `BepInEx/plugins`. Choose the mods you want or run them together.
+Mogul Toolkit v1.0.2 adds company perks, GPU procurement, future-generation racks, and desktop tools for planning a run. Each download installs into its own folder under `BepInEx/plugins`. Choose the mods you want or run them together.
 
 | Guide | Download | What you can do |
 | --- | --- | --- |
-| [MC Start](mods/mc-start/README.md) | [v1.0.1 ZIP](mods/mc-start/MCStart-1.0.1-AIMogul-1.0.11.zip) | Give your company the configurable *Inheritance of Tomorrow* trait. |
-| [Auto-Procurement](mods/auto-procurement/README.md) | [v1.0.1 ZIP](mods/auto-procurement/AutoProcurement-1.0.1-AIMogul-1.0.11.zip) | Set buying targets for GPUs and power equipment. |
-| [F-Series Racks](mods/f-series-racks/README.md) | [v1.0.1 ZIP](mods/f-series-racks/FSeriesRacks-1.0.1-AIMogul-1.0.11.zip) | Build racks for generated GPUs and group on-site power plants by vendor. |
-| [MarketAdvisor](mods/market-advisor/README.md) | [v1.0.1 ZIP](mods/market-advisor/MarketAdvisor-1.0.1-AIMogul-1.0.11.zip) | Compare subscription and API prices, browse GPU releases, and plan server layouts. |
-| [Challenge Ability Search](mods/challenge-ability-search/README.md) | [v1.0.1 ZIP](mods/challenge-ability-search/ChallengeAbilitySearch-1.0.1-AIMogul-1.0.11.zip) | Look up challenge stages and compare their requirements with your model. |
+| [MC Start](mods/mc-start/README.md) | [v1.0.2 ZIP](mods/mc-start/MCStart-1.0.2-AIMogul-1.0.11.zip) | Give your company the configurable *Inheritance of Tomorrow* trait. |
+| [Auto-Procurement](mods/auto-procurement/README.md) | [v1.0.2 ZIP](mods/auto-procurement/AutoProcurement-1.0.2-AIMogul-1.0.11.zip) | Set buying targets for GPUs and power equipment. |
+| [F-Series Racks](mods/f-series-racks/README.md) | [v1.0.2 ZIP](mods/f-series-racks/FSeriesRacks-1.0.2-AIMogul-1.0.11.zip) | Build racks for generated GPUs and group on-site power plants by vendor. |
+| [MarketAdvisor](mods/market-advisor/README.md) | [v1.0.2 ZIP](mods/market-advisor/MarketAdvisor-1.0.2-AIMogul-1.0.11.zip) | Compare subscription and API prices, browse GPU releases, and plan server layouts. |
+| [Challenge Ability Search](mods/challenge-ability-search/README.md) | [v1.0.2 ZIP](mods/challenge-ability-search/ChallengeAbilitySearch-1.0.2-AIMogul-1.0.11.zip) | Look up challenge stages and compare their requirements with your model. |
 
 Older ZIPs are in each mod's `archive` folder. See the [build instructions](source/README.md) to build from source.
 
@@ -26,7 +26,9 @@ The documented build is the Windows x64 Steam edition of **AI Mogul 1.0.11, buil
 
 ## Optional Mod Manager and GPU Fab
 
-**Mod Manager 0.2.0** adds individual switches for MC Start, Auto-Procurement, F-Series Racks, and MarketAdvisor under **Mods → Manage**. You can also open the menu with **Numpad /**. With BepInEx alone, each installed plugin starts normally. MC Start's settings are in its own JSON file. Challenge Ability Search is a separate Python tool.
+**Mod Manager 0.2.0** adds individual switches for MC Start, Auto-Procurement, F-Series Racks, and MarketAdvisor under **Mods → Manage**. You can also open the menu with **Numpad /**. With BepInEx alone, each installed plugin starts normally. Challenge Ability Search is a separate Python tool.
+
+In v1.0.2, **Mods → Mod configs → MC Start** lets you edit Inheritance of Tomorrow. Restart AI Mogul to apply your changes. The manager saves edits as overrides of the MC Start JSON settings. **Reset to defaults** clears the overrides and restores the JSON values after restart. With BepInEx alone, edit the [MC Start JSON configuration](mods/mc-start/README.md#configure-inheritance-of-tomorrow).
 
 Switching Auto-Procurement off clears active targets. Orders already placed arrive normally. Existing F-Series Racks stay in the save when you switch that mod off.
 
