@@ -19,6 +19,9 @@ internal static class LiveFeed
     private static int writing;
     private static string? lastError;
     private static MarketReader reader = null!;
+    private static readonly object WriteGate = new();
+    private static bool enabled;
+    private static int revision;
 
     internal static void Start()
     {
@@ -58,10 +61,22 @@ internal static class LiveFeed
         }
     }
 
+    internal static void SetEnabled(bool active)
+    {
+        lock (WriteGate)
+        {
+            enabled = active;
+            revision++;
+            lastGood = null;
+            nextCapture = 0;
+            if (!active) ReportStartupFailure("MarketAdvisor is disabled.");
+        }
+    }
+
     private static void Capture(nint bootstrap)
     {
         var now = Environment.TickCount64;
-        if (now < nextCapture || Volatile.Read(ref writing) != 0) return;
+        if (!enabled || now < nextCapture || Volatile.Read(ref writing) != 0) return;
         nextCapture = now + 2500;
         try
         {
@@ -95,10 +110,18 @@ internal static class LiveFeed
 
     private static void Publish(Snapshot snapshot)
     {
+        var publishRevision = revision;
         Volatile.Write(ref writing, 1);
         _ = Task.Run(() =>
         {
-            try { ProcurementFiles.Write(Pathname, snapshot); }
+            try
+            {
+                lock (WriteGate)
+                {
+                    if (enabled && publishRevision == revision)
+                        ProcurementFiles.Write(Pathname, snapshot);
+                }
+            }
             catch (Exception ex) { LogError(ex); }
             finally { Volatile.Write(ref writing, 0); }
         });

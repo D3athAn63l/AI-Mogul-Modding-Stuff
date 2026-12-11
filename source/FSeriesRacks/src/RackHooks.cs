@@ -107,23 +107,28 @@ internal static class RackHooks
     private static void OnConstruct(nint sim, nint data, nint state, nint method)
     {
         // Change the deserialized definitions before the game builds its hardware index.
-        TryApply(data, state, 0, "load");
+        if (Enabled) TryApply(data, state, 0, "load");
         originalConstruct(sim, data, state, method);
     }
 
     private static void OnGenerate(nint sim, nint method)
     {
+        if (!Enabled)
+        {
+            originalGenerate(sim, method);
+            return;
+        }
         var state = ReadRef(sim, SimulationState);
         var previousCount = ListCount(ReadRef(state, StateFutureHardware));
         originalGenerate(sim, method);
-        if (ListCount(ReadRef(state, StateFutureHardware)) > previousCount)
+        if (Enabled && ListCount(ReadRef(state, StateFutureHardware)) > previousCount)
             TryApply(ReadRef(sim, SimulationData), state, previousCount, "generation");
     }
 
     private static byte MatchesInstalledPool(nint closure, nint pool, nint method)
     {
         var matches = originalPoolMatch(closure, pool, method);
-        if (matches == 0) return 0;
+        if (!Enabled || matches == 0) return matches;
 
         // Keep the native destination and hardware checks. A different named preset
         // must create its own pool when the delivered spec is a generated rack.

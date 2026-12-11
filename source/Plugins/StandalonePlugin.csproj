@@ -10,6 +10,8 @@
   <ItemGroup>
     <Reference Include="BepInEx.Core" HintPath="$(BepInExCoreDir)/BepInEx.Core.dll" Private="false" />
     <Reference Include="BepInEx.Unity.IL2CPP" HintPath="$(BepInExCoreDir)/BepInEx.Unity.IL2CPP.dll" Private="false" />
+    <Reference Include="0Harmony" HintPath="$(BepInExCoreDir)/0Harmony.dll" Private="false" />
+    <Reference Include="SemanticVersioning" HintPath="$(BepInExCoreDir)/SemanticVersioning.dll" Private="false" />
   </ItemGroup>
   <Target Name="ValidateFeature" BeforeTargets="PrepareForBuild"
           Condition="'$(ModFeature)' != 'MCStart' and '$(ModFeature)' != 'AutoProcurement' and '$(ModFeature)' != 'FSeriesRacks' and '$(ModFeature)' != 'MarketAdvisor'">

@@ -31,6 +31,9 @@ internal static class PlantListHooks
     private static nint addElement, insertElement, indexOf, makeBox, makeToggle, getToggleValue, show, translate;
     private static Dictionary<string, DisplayName> plantTypes = null!;
     private static Dictionary<(string Type, string Equipment), Vendor> equipmentVendors = null!;
+    private static bool needsRefresh;
+
+    internal static void Invalidate() => needsRefresh = true;
 
     private readonly record struct DisplayName(string Chinese, string English);
     private readonly record struct Vendor(string Id, DisplayName Name);
@@ -72,7 +75,17 @@ internal static class PlantListHooks
     private static void OnRefresh(nint detail, nint method)
     {
         var previousKey = ReadRef(detail, DetailPlantKey);
+        if (needsRefresh)
+        {
+            needsRefresh = false;
+            if (previousKey != 0)
+            {
+                Native.il2cpp_gc_wbarrier_set_field(detail, detail + DetailPlantKey, 0);
+                previousKey = 0;
+            }
+        }
         originalRefresh(detail, method);
+        if (!Doorstop.Entrypoint.Enabled) return;
         try
         {
             // The native callback replaces the key only when it rebuilds the plant rows.

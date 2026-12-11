@@ -69,7 +69,8 @@ internal static partial class AutoProcurement
     private static nint keyboardHook;
     private static int openRequested;
     private static long lastTick = -1, nextCheck, nextPublish;
-    private static bool ready, testWindow;
+    private static bool testWindow;
+    private static volatile bool enabled;
     private static string? lastError;
     [ThreadStatic] private static HashSet<string>? rejected;
 
@@ -94,8 +95,28 @@ internal static partial class AutoProcurement
             original => dailyPower = original);
         RuntimeAdapter.Hook(usedDelivery, "Used GPU deliveries", (ReceiveUsedCall)ReceiveUsed, original => receiveUsed = original);
         RuntimeAdapter.Hook(simulationAdvance, "Procurement simulation step", (AdvanceCall)Advance, original => advance = original);
-        ready = true;
         LogTo(ProcurementProject, $"Auto Procurement ready. F8 opens the panel. State folder: {directory}");
+    }
+
+    internal static void SetEnabled(bool active)
+    {
+        lock (Gate)
+        {
+            enabled = active;
+            nextPublish = 0;
+            if (active) return;
+            Reset("");
+            displayedHost = 0;
+            acknowledged = "";
+            Interlocked.Exchange(ref openRequested, 0);
+            if (!Directory.Exists(directory)) return;
+            try
+            {
+                ProcurementFiles.Write(Path.Combine(directory, ProcurementFiles.Snapshot),
+                    new MarketSnapshot("", "", "", 0, [], [], "Auto-Procurement is disabled.", ""));
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { Report(ex); }
+        }
     }
 
 #if !MARKET_ADVISOR
@@ -108,7 +129,7 @@ internal static partial class AutoProcurement
 
     private static void AfterUpdate(nint bootstrap)
     {
-        if (!ready) return;
+        if (!enabled) return;
         try
         {
             if (keyboardHook == 0)
@@ -132,6 +153,7 @@ internal static partial class AutoProcurement
             var player = snapshot == IntPtr.Zero ? 0 : Game.Player(snapshot);
             lock (Gate)
             {
+                if (!enabled) return;
                 var session = player == 0 ? "" : Game.SessionId(snapshot);
                 if (session != gameId || (displayedHost != 0 && host != displayedHost && simulation != 0 &&
                     (host == IntPtr.Zero || Marshal.ReadIntPtr(host, 0x70) != simulation)))
@@ -153,7 +175,7 @@ internal static partial class AutoProcurement
     {
         // Process only the original key-down message removed from the game's own Windows queue.
         const int keyDown = 0x100, f8 = 0x77;
-        if (code >= 0 && remove == 1 && message != 0 && Marshal.ReadInt32(message, 8) == keyDown
+        if (enabled && code >= 0 && remove == 1 && message != 0 && Marshal.ReadInt32(message, 8) == keyDown
             && Marshal.ReadIntPtr(message, 16) == (nint)f8 && (Marshal.ReadInt64(message, 24) & (1L << 30)) == 0)
             Interlocked.Exchange(ref openRequested, 1);
         return CallNextHookEx(0, code, remove, message);
@@ -197,13 +219,14 @@ internal static partial class AutoProcurement
     private static void Advance(nint sim, int ticks, nint info)
     {
         advance(sim, ticks, info);
-        if (!ready || ticks <= 0) return;
+        if (!enabled || ticks <= 0) return;
         try
         {
             var player = Game.Player(sim);
             if (player == 0) return;
             lock (Gate)
             {
+                if (!enabled) return;
                 var session = Game.SessionId(sim);
                 if (session.Length == 0) return;
                 var tick = Tick(sim);
@@ -431,7 +454,7 @@ internal static partial class AutoProcurement
 
     private static void ResolveOrders(nint sim, nint info, InstanceCall original, bool powerEquipment)
     {
-        if (!ready || simulation != sim)
+        if (!enabled || simulation != sim)
         {
             original(sim, info);
             return;

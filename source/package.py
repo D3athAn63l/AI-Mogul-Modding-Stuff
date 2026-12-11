@@ -8,7 +8,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 
 SOURCE = Path(__file__).resolve().parent
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 GAME = "1.0.11"
 LOADER = "https://github.com/Dykke/AIMogulMods/releases/tag/v0.1.0"
 DOCS = "https://github.com/D3athAn63l/AI-Mogul-Modding-Stuff"
@@ -77,14 +77,23 @@ def guide(mod):
             f"Install the game-specific BepInEx loader from [Dykke's pack]({LOADER}).",
             "Move any previous combined MogulToolkit or OurMods folder out of BepInEx/plugins.",
             f"Extract this ZIP beside AIMogul.exe. The files go in BepInEx/plugins/{mod}.",
-            "Start AI Mogul through Steam.",
+            "Start AI Mogul through Steam. Dykke's optional Mod Manager 0.2.0 adds a",
+            "switch for this plugin. The plugin also starts through BepInEx alone.",
         ])
+        if mod != "FSeriesRacks":
+            lines.extend(["Keep MC Start, Auto-Procurement, and MarketAdvisor on matching",
+                          "versions when using them together."])
     if mod == "MCStart":
         lines.extend(["", "With AI Mogul closed, customize config/inheritance-of-tomorrow.json.",
                       "Use the separate Auto-Procurement ZIP if you want buying targets too."])
     if mod == "AutoProcurement":
         lines.extend(["", "The panel uses the Windows x64 .NET 8 Desktop Runtime. Activate it with F8.",
+                      "Switching Auto-Procurement off clears its targets. Orders already placed still arrive.",
                       "You can also submit GPU targets from the optional MarketAdvisor calendar."])
+    if mod == "FSeriesRacks":
+        lines.extend(["", "Switching off stops new layouts and plant grouping. Racks already created",
+                      "stay in your game and save. Reload a save to apply the enabled mod to its",
+                      "existing eligible GPU definitions."])
     if mod == "MarketAdvisor":
         lines.extend(["", "Run desktop/MarketAdvisor.Desktop.exe with the Windows x64 .NET 8 Desktop Runtime.",
                       "The calendar works offline. Shopping from it requires the separate Auto-Procurement mod."])

@@ -9,6 +9,13 @@ public static class Entrypoint
     private static readonly string Root = Path.GetDirectoryName(Environment.ProcessPath)!;
     private static readonly string Runtime = Path.GetDirectoryName(typeof(Entrypoint).Assembly.Location)!;
     private static readonly object LogLock = new();
+    internal static volatile bool Enabled;
+
+    public static void SetEnabled(bool enabled)
+    {
+        Enabled = enabled;
+        PlantListHooks.Invalidate();
+    }
 
     public static void Start()
     {

@@ -13,7 +13,7 @@ internal static partial class AutoProcurement
     {
         lock (Gate)
         {
-            if (!ready) return null;
+            if (!enabled) return null;
             var host = Marshal.ReadIntPtr(bootstrap, 0x30);
             if (session != gameId || (displayedHost != 0 && host != displayedHost && simulation != 0 &&
                 (host == IntPtr.Zero || Marshal.ReadIntPtr(host, 0x70) != simulation)))

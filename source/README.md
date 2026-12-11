@@ -1,6 +1,6 @@
 # Build Mogul Toolkit from source
 
-These projects build five standalone ZIPs for AI Mogul 1.0.11 on Windows x64,
+These projects build the five Mogul Toolkit v1.0.1 ZIPs for AI Mogul 1.0.11 on Windows x64,
 Steam build 27220342. Each ZIP installs into its own folder under
 `BepInEx/plugins`.
 
@@ -40,3 +40,9 @@ MC Start, Auto-Procurement, and MarketAdvisor each ship the matching shared
 runtime. This lets each run by itself and lets Auto-Procurement and MarketAdvisor
 share the Unity update hook when both are installed. The native plugins check
 their supported game file hashes at startup.
+
+The four in-game plugins optionally register with Dykke's Mod Manager 0.2.0
+through its public registry. They use a small compatibility patch for that
+version's unmanaged list so an integrated plugin appears once.
+Without Mod Manager they start through BepInEx as usual. The build uses the
+BepInEx core assemblies and discovers Mod Manager at runtime when present.

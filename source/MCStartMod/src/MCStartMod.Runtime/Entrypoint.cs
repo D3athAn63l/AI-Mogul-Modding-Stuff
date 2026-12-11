@@ -53,6 +53,24 @@ public static class Entrypoint
         }
     }
 
+    public static void SetFeatureEnabled(string feature, bool enabled)
+    {
+        switch (feature)
+        {
+            case "MCStart":
+                RuntimeAdapter.Enabled = enabled;
+                break;
+            case "AutoProcurement":
+                AutoProcurement.SetEnabled(enabled);
+                break;
+            case "MarketAdvisor":
+                LiveFeed.SetEnabled(enabled);
+                break;
+            default:
+                throw new ArgumentOutOfRangeException(nameof(feature), feature, "Unknown Mogul Toolkit feature.");
+        }
+    }
+
     private static void Initialize(string folder)
     {
         if (initialized) return;

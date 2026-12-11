@@ -25,7 +25,7 @@ internal static class GreenPower
         solarFactor = 0;
         try
         {
-            if (company != 0 && Marshal.ReadIntPtr(company, CompanyPlants) is var plants && plants != IntPtr.Zero &&
+            if (RuntimeAdapter.Enabled && company != 0 && Marshal.ReadIntPtr(company, CompanyPlants) is var plants && plants != IntPtr.Zero &&
                 Marshal.ReadInt32(plants, 0x18) > 0 && Game.Player(sim) == company)
             {
                 var now = Marshal.ReadInt64(Game.World(sim), WorldTick);

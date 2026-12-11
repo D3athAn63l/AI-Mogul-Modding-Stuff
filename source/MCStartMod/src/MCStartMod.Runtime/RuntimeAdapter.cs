@@ -49,6 +49,7 @@ internal static class RuntimeAdapter
     private static Pair? projectedSkill;
     private static Amount? businessFactor;
     private static nint skillInfo, businessInfo;
+    internal static volatile bool Enabled;
 
     internal static void InitializeHooks()
     {
@@ -185,6 +186,11 @@ internal static class RuntimeAdapter
 
     private static void MonthlyFinance(nint sim, nint info)
     {
+        if (!Enabled)
+        {
+            monthlyFinance(sim, info);
+            return;
+        }
         try
         {
             var player = Game.Player(sim);
@@ -205,7 +211,7 @@ internal static class RuntimeAdapter
     private static double ObservePayroll(nint sim, nint company, nint info)
     {
         var original = payroll(sim,company,info);
-        if (trace && skillReady && projectedSkill != null && businessFactor != null && company != 0) {
+        if (Enabled && trace && skillReady && projectedSkill != null && businessFactor != null && company != 0) {
             try {
                 var id = Game.CompanyId(company);
                 if ((id == "player" || id == "c1") && Samples.TryAdd($"sample/{Game.SessionId(sim)}/{id}",0)) {
@@ -253,6 +259,7 @@ internal static class RuntimeAdapter
 
     private static double AdjustNative(nint sim, nint company, int operation, double value)
     {
+        if (!Enabled) return value;
         if (operation == 1) return Apply(sim,company,"PayrollExpense",value,payrollReady && config.SalaryCostEnabled,config.SalaryCostMultiplier);
         if (operation == 2) return Apply(sim,company,"OrdinaryHiringFee",value,hiringReady && config.HiringCostEnabled,config.HiringCostMultiplier);
         if (operation == 3) return Apply(rushScope.Sim, rushScope.Company, "ConstructionRushCost", value,
@@ -265,7 +272,8 @@ internal static class RuntimeAdapter
 
     private static double Apply(nint sim, nint company, string operation, double value, bool enabled, double factor, nint label=0, bool requireStaff=false)
     {
-        if ((!trace && (!enabled || !config.Enabled || observe)) || company == 0 || !double.IsFinite(value) || value < 0) return value;
+        if (!Enabled || (!trace && (!enabled || !config.Enabled || observe)) ||
+            company == 0 || !double.IsFinite(value) || value < 0) return value;
         try {
             var player = Game.Player(sim);
             if (player == 0) return value;
