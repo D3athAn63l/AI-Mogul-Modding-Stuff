@@ -8,7 +8,8 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 
 SOURCE = Path(__file__).resolve().parent
-VERSION = "1.0.2"
+VERSION = "1.0.3"
+UNCHANGED_VERSIONS = {"FSeriesRacks": "1.0.2", "ChallengeAbilitySearch": "1.0.2"}
 GAME = "1.0.11"
 LOADER = "https://github.com/Dykke/AIMogulMods/releases/tag/v0.1.0"
 DOCS = "https://github.com/D3athAn63l/AI-Mogul-Modding-Stuff"
@@ -64,7 +65,8 @@ def package_assets(mod, minhook, economy):
 
 def guide(mod):
     title, description = MODS[mod]
-    lines = [f"# {title} v{VERSION}", "", description, "",
+    version = UNCHANGED_VERSIONS.get(mod, VERSION)
+    lines = [f"# {title} v{version}", "", description, "",
              f"Supports AI Mogul {GAME}, Windows x64, Steam build 27220342.", ""]
     if mod == "ChallengeAbilitySearch":
         lines.extend([
@@ -89,6 +91,8 @@ def guide(mod):
                       "The manager saves its edits as overrides of config/inheritance-of-tomorrow.json.",
                       "Reset to defaults returns to the JSON values. With BepInEx alone, edit the JSON",
                       "while the game is closed.",
+                      "With GPU Fab installed, Guiding Hands also speeds up new chip designs.",
+                      "Silicon technology uses the standard research boost.",
                       "Use the separate Auto-Procurement ZIP if you want buying targets too."])
     if mod == "AutoProcurement":
         lines.extend(["", "The panel uses the Windows x64 .NET 8 Desktop Runtime. Activate it with F8.",
@@ -100,7 +104,8 @@ def guide(mod):
                       "existing eligible GPU definitions."])
     if mod == "MarketAdvisor":
         lines.extend(["", "Run desktop/MarketAdvisor.Desktop.exe with the Windows x64 .NET 8 Desktop Runtime.",
-                      "The calendar works offline. Shopping from it requires the separate Auto-Procurement mod."])
+                      "The calendar works offline. Shopping from it requires the separate Auto-Procurement mod.",
+                      "The live feed supports generated GPU and rack release dates under the bundled .NET 6 loader."])
     lines.extend(["", f"[Feature guides]({DOCS})"])
     return "\n".join(lines) + "\n"
 
@@ -116,7 +121,8 @@ def build(minhook_archive, economy, release):
         prefix = f"BepInEx/plugins/{mod}/"
         entries = package_assets(mod, minhook, economy)
         entries["README.md"] = guide(mod).encode()
-        destination = release / f"{mod}-{VERSION}-AIMogul-{GAME}.zip"
+        version = UNCHANGED_VERSIONS.get(mod, VERSION)
+        destination = release / f"{mod}-{version}-AIMogul-{GAME}.zip"
         stage = destination.with_suffix(".zip.partial")
         with ZipFile(stage, "w", compression=ZIP_DEFLATED) as archive:
             for name, contents in entries.items():

@@ -4,6 +4,7 @@
     <TargetFramework Condition="'$(InGameTargetFramework)' != ''">$(InGameTargetFramework)</TargetFramework>
     <LangVersion>12.0</LangVersion>
     <AssemblyName>MogulToolkit.SharedRuntime</AssemblyName>
+    <Version>1.0.3</Version>
     <Version>1.0.2</Version>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>

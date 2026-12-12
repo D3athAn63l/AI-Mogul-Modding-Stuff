@@ -180,6 +180,15 @@ internal static class RuntimeAdapter
         Apply(sim, company, "Guiding Hands", researchRate(sim, company, job, info),
             config.GuidingHandsEnabled, config.GuidingHandsResearchMultiplier);
 
+    internal static int ScaleFabDesignDays(int days)
+    {
+        if (!Enabled || observe || !config.Enabled || !config.GuidingHandsEnabled ||
+            config.GuidingHandsResearchMultiplier <= 1 || days <= 1)
+            return days;
+
+        return (int)Math.Ceiling(days / config.GuidingHandsResearchMultiplier);
+    }
+
     private static double TrainingExecution(nint sim, nint company, nint info) =>
         Apply(sim, company, "Data Training Speed", trainingExecution(sim, company, info),
             config.DataTrainingSpeedEnabled, config.DataTrainingSpeedMultiplier);

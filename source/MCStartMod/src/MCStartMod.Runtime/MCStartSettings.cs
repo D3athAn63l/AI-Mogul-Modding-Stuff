@@ -23,7 +23,7 @@ internal static class MCStartSettings
         new(nameof(AbilityOptions.PersonalInvestmentEnabled), "Personal Investment", "Credit cash at the start of each in-game month."),
         new(nameof(AbilityOptions.PersonalInvestmentMonthlyIncome), "Monthly investment ($)", "Cash credited to your company each month."),
         new(nameof(AbilityOptions.GuidingHandsEnabled), "Guiding Hands research boost", "Increase research progress for your company."),
-        new(nameof(AbilityOptions.GuidingHandsResearchMultiplier), "Research speed multiplier", "2.5 gives two and a half times the usual research progress."),
+        new(nameof(AbilityOptions.GuidingHandsResearchMultiplier), "Research speed multiplier", "2.5 gives 2.5 times the usual research progress and speeds up new GPU Fab chip designs."),
         new(nameof(AbilityOptions.DataTrainingSpeedEnabled), "Model training boost", "Increase model training throughput."),
         new(nameof(AbilityOptions.DataTrainingSpeedMultiplier), "Training speed multiplier", "5 gives five times the usual training throughput."),
         new(nameof(AbilityOptions.ConstructionSpeedEnabled), "Construction speed boost", "Shorten site, floor, grid, and power plant construction."),

@@ -32,10 +32,10 @@ internal static class ProcurementFiles
         catch (FileNotFoundException) { return null; }
     }
 
-    internal static void Write<T>(string path, T value)
+    internal static void Write<T>(string path, T value, JsonSerializerOptions? options = null)
     {
         var temp = path + ".new";
-        File.WriteAllText(temp, JsonSerializer.Serialize(value));
+        File.WriteAllText(temp, JsonSerializer.Serialize(value, options));
         File.Move(temp, path, overwrite: true);
     }
 }

@@ -1,7 +1,9 @@
 using System.Diagnostics;
+using System.Globalization;
 using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using MCStartMod.Procurement;
 using MCStartMod.Runtime;
 
@@ -12,6 +14,10 @@ internal static class LiveFeed
     private static string Folder => Path.Combine(Doorstop.Entrypoint.AdvisorProject!, "live");
     private static string Pathname => Path.Combine(Folder, $"{Environment.ProcessId}.json");
     private static readonly long ProcessStart = Process.GetCurrentProcess().StartTime.ToUniversalTime().Ticks;
+    private static readonly JsonSerializerOptions SnapshotJson = new()
+    {
+        Converters = { new GpuDateConverter() }
+    };
     private static long nextCapture;
     private static long lastSequence = long.MinValue;
     private static string lastSession = "";
@@ -119,7 +125,7 @@ internal static class LiveFeed
                 lock (WriteGate)
                 {
                     if (enabled && publishRevision == revision)
-                        ProcurementFiles.Write(Pathname, snapshot);
+                        ProcurementFiles.Write(Pathname, snapshot, SnapshotJson);
                 }
             }
             catch (Exception ex) { LogError(ex); }
@@ -131,5 +137,22 @@ internal static class LiveFeed
     {
         if (Interlocked.Exchange(ref lastError, error.Message) != error.Message)
             Doorstop.Entrypoint.LogTo(Doorstop.Entrypoint.AdvisorProject, $"Market Intelligence: {error}");
+    }
+
+    // The in-game host uses .NET 6. Match the desktop app's ISO date format.
+    private sealed class GpuDateConverter : JsonConverter<DateOnly>
+    {
+        private const string Format = "yyyy-MM-dd";
+
+        public override DateOnly Read(ref Utf8JsonReader reader, Type type, JsonSerializerOptions options)
+        {
+            if (reader.TokenType == JsonTokenType.String &&
+                DateOnly.TryParseExact(reader.GetString(), Format, CultureInfo.InvariantCulture, DateTimeStyles.None, out var date))
+                return date;
+            throw new JsonException("Expected a GPU release date in yyyy-MM-dd format.");
+        }
+
+        public override void Write(Utf8JsonWriter writer, DateOnly value, JsonSerializerOptions options)
+            => writer.WriteStringValue(value.ToString(Format, CultureInfo.InvariantCulture));
     }
 }

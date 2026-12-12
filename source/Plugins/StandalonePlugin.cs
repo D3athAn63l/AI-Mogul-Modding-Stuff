@@ -6,16 +6,19 @@ using BepInEx.Unity.IL2CPP;
 namespace MogulToolkit.Plugins;
 
 #if MCStart
-[BepInPlugin("aimogul.mogultoolkit.mcstart", "MC Start", "1.0.2")]
+[BepInPlugin("aimogul.mogultoolkit.mcstart", "MC Start", "1.0.3")]
 #elif AutoProcurement
-[BepInPlugin("aimogul.mogultoolkit.autoprocurement", "Auto-Procurement", "1.0.2")]
+[BepInPlugin("aimogul.mogultoolkit.autoprocurement", "Auto-Procurement", "1.0.3")]
 #elif FSeriesRacks
 [BepInPlugin("aimogul.mogultoolkit.fseriesracks", "F-Series Racks", "1.0.2")]
 #elif MarketAdvisor
-[BepInPlugin("aimogul.mogultoolkit.marketadvisor", "MarketAdvisor", "1.0.2")]
+[BepInPlugin("aimogul.mogultoolkit.marketadvisor", "MarketAdvisor", "1.0.3")]
 #endif
 [BepInIncompatibility("aimogul.fseriesracks.combined")]
 [BepInDependency(ManagerIntegration.Guid, BepInDependency.DependencyFlags.SoftDependency)]
+#if MCStart
+[BepInDependency("zicarius.aimogulmods.gpufab", BepInDependency.DependencyFlags.SoftDependency)]
+#endif
 public sealed class StandalonePlugin : BasePlugin
 {
     private Action<bool>? changeState;
@@ -72,6 +75,9 @@ public sealed class StandalonePlugin : BasePlugin
 
         entrypoint.GetMethod("StartFeature", BindingFlags.Public | BindingFlags.Static)!
             .Invoke(null, new object?[] { Feature, Folder, managedSettings });
+#if MCStart
+        FabDesignBoost.TryInstall(entrypoint, Log);
+#endif
         var update = entrypoint.GetMethod("SetFeatureEnabled")!.CreateDelegate<Action<string, bool>>();
         return enabled => update(Feature, enabled);
     }

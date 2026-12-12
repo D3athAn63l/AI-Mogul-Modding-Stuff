@@ -22,6 +22,8 @@ public static class Entrypoint
     public static (string Key, string Label, object Default, double Min, double Max, string Hint)[] DescribeMCStart(string folder)
         => MCStartSettings.Describe(folder);
 
+    public static int ScaleFabDesignDays(int days) => RuntimeAdapter.ScaleFabDesignDays(days);
+
     public static void StartFeature(string feature, string folder, IReadOnlyDictionary<string, object>? overrides)
     {
         switch (feature)

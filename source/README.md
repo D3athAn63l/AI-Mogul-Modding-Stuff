@@ -1,8 +1,9 @@
 # Build Mogul Toolkit from source
 
-These projects build the five Mogul Toolkit v1.0.2 ZIPs for AI Mogul 1.0.11 on Windows x64,
-Steam build 27220342. Each ZIP installs into its own folder under
-`BepInEx/plugins`.
+These projects build five ZIPs for AI Mogul 1.0.11 on Windows x64,
+Steam build 27220342. MC Start, Auto-Procurement, and MarketAdvisor are
+v1.0.3. F-Series Racks and Challenge Ability Search are v1.0.2.
+Each ZIP installs into its own folder under `BepInEx/plugins`.
 
 ## Build requirements
 
